@@ -1,0 +1,26 @@
+{
+  "name": "hexo-generator-short-url",
+  "version": "1.0.0",
+  "description": "Hexo generator for creating short URL redirects",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neoalienson/hexo-generator-short-url"
+  },
+  "homepage": "https://github.com/neoalienson/hexo-generator-short-url#readme",
+  "bugs": {
+    "url": "https://github.com/neoalienson/hexo-generator-short-url/issues"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": ["hexo", "generator", "short-url", "redirect"],
+  "author": "",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
