@@ -1,10 +1,11 @@
 const crypto = require('crypto');
 
-describe('hexo-generator-short-url', () => {
+describe('hexo-generator-shorturl-static', () => {
   let generator;
   
   beforeEach(() => {
     global.hexo = {
+      config: {},
       extend: {
         generator: {
           register: jest.fn((name, fn) => {
@@ -29,7 +30,7 @@ describe('hexo-generator-short-url', () => {
       ]
     };
     
-    const result = generator(locals);
+    const result = generator.call(global.hexo, locals);
     
     expect(result.path).toBe('l/index.html');
     expect(result.data).toContain('urlMap');
@@ -45,7 +46,16 @@ describe('hexo-generator-short-url', () => {
       posts: []
     };
     
-    const result = generator(locals);
+    const result = generator.call(global.hexo, locals);
     expect(result.data).not.toContain('l/index.html');
+  });
+  
+  test('should redirect to 404 page when configured', () => {
+    global.hexo.config = { shorturl_static: { not_found_page: '/404.html' } };
+    
+    const locals = { pages: [], posts: [] };
+    const result = generator.call(global.hexo, locals);
+    
+    expect(result.data).toContain("window.location.href = '/404.html'");
   });
 });
