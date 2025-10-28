@@ -2,6 +2,12 @@ const crypto = require('crypto');
 
 hexo.extend.generator.register('short-url', function(locals) {
   const config = this.config.shorturl_static || {};
+  
+  // Check if generator is disabled
+  if (config.enable === false) {
+    return;
+  }
+  
   const notFoundPage = config.not_found_page || null;
   const urlMap = {};
   

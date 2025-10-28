@@ -16,11 +16,19 @@ Short URLs work like: `yoursite.com/l/#abc12345`
 
 ### Configuration
 
-Optionally configure a 404 page in `_config.yml`:
+Optionally configure in `_config.yml`:
 
 ```yaml
 shorturl_static:
-  not_found_page: /404.html
+  enable: true              # Enable/disable generator (default: true)
+  not_found_page: /404.html # Optional 404 redirect page
+```
+
+To disable the generator:
+
+```yaml
+shorturl_static:
+  enable: false
 ```
 
 ## How it works
