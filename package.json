@@ -1,6 +1,6 @@
 {
   "name": "hexo-generator-shorturl-static",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Hexo generator for creating short URL redirects",
   "main": "index.js",
   "repository": {

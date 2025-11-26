@@ -32,6 +32,7 @@ hexo.extend.generator.register('short-url', function(locals) {
 <head>
   <meta charset="utf-8">
   <title>Short URL Redirector</title>
+  <link rel="canonical" href="/l/">
 </head>
 <body>
   <div id="message">
